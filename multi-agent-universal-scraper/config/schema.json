@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Universal Scraper Configuration",
+  "description": "通用网页数据采集配置Schema",
+  "type": "object",
+  "properties": {
+    "loginConfig": {
+      "type": "object",
+      "description": "登录配置",
+      "required": ["loginUrl", "username", "password"],
+      "properties": {
+        "loginUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "登录页面URL"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "description": "用户名/邮箱/手机号"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "description": "密码"
+        },
+        "loginButtonSelector": {
+          "type": "string",
+          "description": "登录按钮选择器，默认自动检测"
+        },
+        "usernameSelector": {
+          "type": "string",
+          "description": "用户名输入框选择器，默认自动检测"
+        },
+        "passwordSelector": {
+          "type": "string",
+          "description": "密码输入框选择器，默认自动检测"
+        },
+        "loggedInSelector": {
+          "type": "string",
+          "description": "登录成功标识选择器"
+        },
+        "maxLoginWaitTime": {
+          "type": "number",
+          "default": 300000,
+          "description": "最大等待登录时间(ms)"
+        }
+      }
+    },
+    "scrapeConfig": {
+      "type": "object",
+      "description": "采集配置",
+      "required": ["targetUrl"],
+      "properties": {
+        "targetUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "要采集的页面URL"
+        },
+        "tableSelector": {
+          "type": "string",
+          "default": "tbody",
+          "description": "表格tbody选择器"
+        },
+        "rowSelector": {
+          "type": "string",
+          "default": "tr",
+          "description": "行选择器"
+        },
+        "columnMappings": {
+          "type": "array",
+          "description": "列映射配置",
+          "items": {
+            "type": "object",
+            "required": ["key", "header", "selector"],
+            "properties": {
+              "key": {
+                "type": "string",
+                "description": "数据字段名"
+              },
+              "header": {
+                "type": "string",
+                "description": "列标题"
+              },
+              "selector": {
+                "type": "string",
+                "description": "CSS选择器"
+              }
+            }
+          }
+        },
+        "paginationSelector": {
+          "type": "string",
+          "description": "分页容器选择器"
+        },
+        "nextButtonSelector": {
+          "type": "string",
+          "description": "下一页按钮选择器"
+        },
+        "totalRecordsPattern": {
+          "type": "string",
+          "description": "总记录数正则，如'共(\\d+)条'"
+        },
+        "maxPages": {
+          "type": "number",
+          "default": 999,
+          "description": "最大采集页数"
+        }
+      }
+    },
+    "outputConfig": {
+      "type": "object",
+      "description": "输出配置",
+      "properties": {
+        "outputDir": {
+          "type": "string",
+          "default": "./data",
+          "description": "输出目录"
+        },
+        "fileName": {
+          "type": "string",
+          "description": "输出文件名，支持{{date}}占位符"
+        },
+        "exportFormats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["json", "xlsx", "csv"]
+          },
+          "default": ["json", "xlsx"],
+          "description": "导出格式"
+        }
+      }
+    }
+  }
+}
